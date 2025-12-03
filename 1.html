@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OO聊天室 - 登录</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5A2B',
+                        secondary: '#4F7942',
+                        accent: '#E67E22',
+                        neutral: '#F5F5DC',
+                        dark: '#3E2723'
+                    },
+                    fontFamily: {
+                        retro: ['"Courier New"', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .bg-texture {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral bg-texture min-h-screen font-retro text-dark flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 border-2 border-primary/20">
+        <div class="text-center mb-8">
+            <div class="inline-block p-4 bg-primary/10 rounded-full mb-4">
+                <i class="fas fa-comments text-4xl text-primary"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-primary">OO聊天室</h1>
+            <p class="text-gray-600 mt-2">请登录后开始聊天</p>
+        </div>
+        
+        <form id="login-form" class="space-y-6">
+            <div class="space-y-2">
+                <label for="nickname" class="block text-sm font-medium text-gray-700">昵称</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-user text-primary/70"></i>
+                    </div>
+                    <input type="text" id="nickname" name="nickname" required 
+                           class="w-full pl-10 pr-4 py-3 rounded-lg border-2 border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300 outline-none"
+                           placeholder="请输入您的昵称">
+                </div>
+            </div>
+            
+            <div class="space-y-2">
+                <label for="password" class="block text-sm font-medium text-gray-700">密码</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-lock text-primary/70"></i>
+                    </div>
+                    <input type="password" id="password" name="password" required 
+                           class="w-full pl-10 pr-4 py-3 rounded-lg border-2 border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300 outline-none"
+                           placeholder="请输入密码">
+                </div>
+                <p class="text-xs text-gray-500 italic">提示：固定密码为 123456</p>
+            </div>
+            
+            <div class="space-y-2">
+                <label for="server" class="block text-sm font-medium text-gray-700">服务器地址</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-server text-primary/70"></i>
+                    </div>
+                    <select id="server" name="server" required 
+                            class="w-full pl-10 pr-10 py-3 rounded-lg border-2 border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300 outline-none appearance-none bg-white">
+                        <option value disabled selected>选择服务器</option>
+                        <!-- 服务器选项将通过JavaScript动态加载 -->
+                    </select>
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                        <i class="fas fa-chevron-down text-primary/50"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-md hover:shadow-lg flex items-center justify-center">
+                <i class="fas fa-sign-in-alt mr-2"></i>
+                <span>登录</span>
+            </button>
+        </form>
+        
+        <div class="mt-6 pt-6 border-t border-gray-200 text-center text-sm text-gray-600">
+            <p>© 2023 OO聊天室</p>
+        </div>
+    </div>
+    
+    <!-- 提示框容器 -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col space-y-3"></div>
+    
+    <script>
+        // 显示提示框函数
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-100 border-red-400 text-red-700' : 
+                           type === 'success' ? 'bg-green-100 border-green-400 text-green-700' : 
+                           'bg-blue-100 border-blue-400 text-blue-700';
+            
+            toast.className = `${bgClass} border-l-4 p-4 rounded shadow-md transform transition-all duration-500 translate-x-full opacity-0`;
+            toast.innerHTML = `
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // 显示动画
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            }, 10);
+            
+            // 3秒后自动消失
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+        }
+        
+        $(document).ready(function() {
+            // DOM元素
+            const loginForm = $('#login-form');
+            const nicknameInput = $('#nickname');
+            const passwordInput = $('#password');
+            const serverSelect = $('#server');
+            
+            // 从API获取服务器列表
+            let servers = [];
+            
+            // 尝试从后端获取服务器列表
+            fetch('/api/servers')
+                .then(response => response.json())
+                .then(data => {
+                    servers = data;
+                    populateServerDropdown();
+                })
+                .catch(error => {
+                    console.error('获取服务器列表失败，使用默认服务器:', error);
+                    // 使用默认服务器列表作为后备
+                    servers = [
+                        { name: '本地服务器', url: 'ws://localhost:8765' },
+                        { name: '公共服务器 1', url: 'wss://chat.example.com/server1' },
+                        { name: '公共服务器 2', url: 'wss://chat.example.com/server2' },
+                        { name: '公共服务器 3', url: 'wss://chat.example.com/server3' }
+                    ];
+                    populateServerDropdown();
+                });
+            
+            // 填充服务器下拉列表
+            function populateServerDropdown() {
+                serverSelect.innerHTML = '<option value disabled selected>选择服务器</option>';
+                servers.forEach(server => {
+                    const option = document.createElement('option');
+                    option.value = server.url;
+                    option.textContent = server.name;
+                    serverSelect.appendChild(option);
+                });
+                
+                // 在服务器列表加载后，尝试恢复用户之前的选择
+                const savedUser = localStorage.getItem('chatUser');
+                if (savedUser) {
+                    try {
+                        const user = JSON.parse(savedUser);
+                        if (user.nickname && user.server) {
+                            nicknameInput.val(user.nickname);
+                            serverSelect.val(user.server);
+                        }
+                    } catch (e) {
+                        console.error('解析用户信息失败', e);
+                    }
+                }
+            }
+            
+            // 检查本地存储中是否有用户信息
+            const savedUser = localStorage.getItem('chatUser');
+            if (savedUser) {
+                try {
+                    const user = JSON.parse(savedUser);
+                    if (user.nickname) {
+                        nicknameInput.val(user.nickname);
+                    }
+                } catch (e) {
+                    console.error('解析用户信息失败', e);
+                }
+            }
+            
+            // 登录表单提交处理
+            loginForm.on('submit', async function(e) {
+                e.preventDefault();
+                
+                const nickname = nicknameInput.val().trim();
+                const password = passwordInput.val().trim();
+                const server = serverSelect.val();
+                
+                // 验证输入
+                if (!nickname) {
+                    showToast('请输入昵称', 'error');
+                    nicknameInput.focus();
+                    return;
+                }
+                
+                if (!password) {
+                    showToast('请输入密码', 'error');
+                    passwordInput.focus();
+                    return;
+                }
+                
+                if (!server) {
+                    showToast('请选择服务器地址', 'error');
+                    serverSelect.focus();
+                    return;
+                }
+                
+                try {
+                    // 显示加载状态
+                    const submitButton = $(this).find('button[type="submit"]');
+                    const originalButtonText = submitButton.html();
+                    submitButton.prop('disabled', true);
+                    submitButton.html('<i class="fas fa-spinner fa-spin mr-2"></i>登录中...');
+                    
+                    // 发送登录请求到后端验证
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            nickname: nickname,
+                            password: password,
+                            server: server
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        // 保存用户信息到本地存储
+                        const userInfo = {
+                            nickname: nickname,
+                            server: server,
+                            loginTime: new Date().toISOString()
+                        };
+                        
+                        localStorage.setItem('chatUser', JSON.stringify(userInfo));
+                        
+                        // 显示登录成功提示
+                        showToast('登录成功，正在进入聊天室...', 'success');
+                        
+                        // 延迟跳转到聊天页面
+                        setTimeout(() => {
+                            window.location.href = `2.html?nickname=${encodeURIComponent(nickname)}&server=${encodeURIComponent(server)}`;
+                        }, 1500);
+                    } else {
+                        // 显示错误信息
+                        showToast(result.error || '登录失败', 'error');
+                    }
+                } catch (error) {
+                    console.error('登录请求错误:', error);
+                    // 如果API调用失败，尝试直接验证（作为后备方案）
+                    if (password === '123456') {
+                        // 使用硬编码密码作为后备验证
+                        const userInfo = {
+                            nickname: nickname,
+                            server: server,
+                            loginTime: new Date().toISOString()
+                        };
+                        
+                        localStorage.setItem('chatUser', JSON.stringify(userInfo));
+                        showToast('登录成功，正在进入聊天室...', 'success');
+                        
+                        setTimeout(() => {
+                            window.location.href = `2.html?nickname=${encodeURIComponent(nickname)}&server=${encodeURIComponent(server)}`;
+                        }, 1500);
+                    } else {
+                        showToast('密码错误，请输入固定密码：123456', 'error');
+                        passwordInput.val('');
+                        passwordInput.focus();
+                    }
+                } finally {
+                    // 恢复按钮状态
+                    const submitButton = $(this).find('button[type="submit"]');
+                    submitButton.prop('disabled', false);
+                    submitButton.html('<i class="fas fa-sign-in-alt mr-2"></i>登录');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

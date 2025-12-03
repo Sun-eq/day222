@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻功能测试</title>
+    <style>
+        /* 复制chat.html中的新闻卡片样式 */
+        .news-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        
+        /* 新闻卡片样式 */
+        .news-card {
+            display: flex;
+            gap: 15px;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .news-image {
+            width: 120px;
+            height: 80px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .news-time {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .news-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+        
+        .news-title a {
+            color: inherit;
+            text-decoration: none;
+            display: block;
+            line-height: 1.4;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .news-title:hover {
+            color: #8b4513;
+        }
+        
+        .news-brief {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+            line-height: 1.4;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">新闻功能测试</h1>
+    <div id="test-results"></div>
+    
+    <script>
+        // 模拟新闻数据
+        const mockNewsData = [
+            {
+                "time": "2025-12-03 11:39:53",
+                "title": "法治在线丨打印机印假钞、用找零换真钞 三人伪造货币均获刑十年",
+                "brief": "近年来，电子支付成为越来越多人首选的支付工具，现金在日常交易中使用大幅减少，不少人对“假币”的防范意识逐渐变薄弱。然而，假币并未绝迹，近期公安部公布了5起伪造货币典型案例，其中竟有团伙使用家用打印机制作假币，现场查获假币20多万元。",
+                "image": "https://p4.img.cctvpic.com/photoworkspace/2025/12/03/2025120311383397091.jpg",
+                "url": "https://news.cctv.com/2025/12/03/ARTIH04oozTZeSrj5RiqL5kx251203.shtml"
+            },
+            {
+                "time": "2025-12-03 11:27:15",
+                "title": "马来西亚宣布将于12月30日重启MH370深海搜寻",
+                "brief": "马来西亚交通部3日发布公告说，水下探测公司“海洋无限”将于12月30日重启搜寻马航370航班客机残骸工作。",
+                "image": "https://p3.img.cctvpic.com/photoworkspace/2025/12/03/2025120311261075761.jpg",
+                "url": "https://news.cctv.com/2025/12/03/ARTItqvlIjqJjjHvZw34MtYk251203.shtml"
+            }
+        ];
+        
+        // 模拟escapeHtml函数
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // 模拟showMessage函数中的新闻处理逻辑
+        function testNewsRendering() {
+            const container = document.getElementById('test-results');
+            
+            // 生成新闻列表内容
+            let messageHtml = `
+                <div class="message">
+                    <div class="message-info">
+                        <span class="message-user">系统</span>
+                        <span class="message-time">${new Date().toLocaleString()}</span>
+                    </div>
+                    <div class="message-content">
+                        <h3 style="margin-bottom: 15px; color: #333;">今日新闻</h3>
+                        <div class="news-container">
+            `;
+            
+            // 最多显示5条新闻
+            const displayNews = mockNewsData.slice(0, 5);
+            displayNews.forEach(news => {
+                messageHtml += `
+                    <div class="news-card">
+                        <div class="news-image">
+                            <img src="${escapeHtml(news.image)}" alt="新闻图片" onerror="this.src='https://via.placeholder.com/150x100'">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-time">${escapeHtml(news.time)}</div>
+                            <h4 class="news-title">
+                                <a href="${escapeHtml(news.url)}" target="_blank">${escapeHtml(news.title)}</a>
+                            </h4>
+                            <p class="news-brief">${escapeHtml(news.brief)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            messageHtml += `
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = messageHtml;
+            console.log("✅ 新闻渲染测试成功！");
+        }
+        
+        // 测试客户端直接调用新闻API
+        function testNewsAPI() {
+            const url = "https://api.yujn.cn/api/new.php";
+            const headers = {
+                'User-Agent': 'xiaoxiaoapi/1.0.0',
+                'api-key': '78014e2ab70959b5'
+            };
+            
+            fetch(url, { headers })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200) {
+                        console.log("✅ 客户端新闻API测试成功！");
+                        console.log(`获取到 ${data.data.length} 条新闻`);
+                    } else {
+                        console.error("❌ 客户端新闻API测试失败！");
+                    }
+                })
+                .catch(error => {
+                    console.error("❌ 客户端新闻API请求失败:", error);
+                });
+        }
+        
+        // 运行测试
+        window.onload = function() {
+            testNewsRendering();
+            testNewsAPI();
+        };
+    </script>
+</body>
+</html>

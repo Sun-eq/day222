@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OO聊天室 - 登录</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f8f4e9;
+            background-image: radial-gradient(#e0c9a6 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background-color: #8b4513;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .header img {
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+        
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .logo {
+            margin-bottom: 20px;
+        }
+        
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+        
+        h2 {
+            color: #8b4513;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8b4513;
+        }
+        
+        .password-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .btn-login {
+            background-color: #8b4513;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .btn-login:hover {
+            background-color: #a0522d;
+        }
+        
+        .btn-login:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .agreement {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+        }
+        
+        .agreement a {
+            color: #8b4513;
+            text-decoration: none;
+        }
+        
+        .agreement a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background-color: #f8f4e9;
+            color: #999;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 12px;
+            margin-top: auto;
+        }
+        
+        .error-message {
+            background-color: #fee;
+            color: #c00;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>OO聊天室</h1>
+    </div>
+    
+    <div class="container">
+        <div class="login-box">
+            <div class="logo">
+                <!-- 这里可以放一个简单的图标 -->
+                <div style="width: 60px; height: 60px; background-color: #8b4513; border-radius: 50%; margin: 0 auto; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px;">OO</div>
+            </div>
+            
+            <h2>欢迎来到聊天室</h2>
+            <p class="subtitle">请登录后开始聊天</p>
+            
+            <div class="error-message" id="error-message"></div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">昵称</label>
+                    <input type="text" id="username" name="username" placeholder="请输入您的昵称" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    <div class="password-hint">提示：固定密码为 123456</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="server">选择服务器</label>
+                    <select id="server" name="server" required>
+                        {% for server in servers %}
+                        <option value="{{ server.url }}">{{ server.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-login" id="login-btn">登录</button>
+                
+                <div class="agreement">
+                    登录即表示您同意我们的 <a href="#">使用条款</a> 和 <a href="#">隐私政策</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="footer">
+        © 2023 OODaiP聊天室 | 技术支持：成电风格设计
+    </div>
+    
+    <script>
+        $(document).ready(function() {
+            // 登录表单提交
+            $('#login-form').submit(function(e) {
+                e.preventDefault();
+                
+                // 清空错误信息
+                $('#error-message').hide().text('');
+                
+                // 获取表单数据
+                const username = $('#username').val().trim();
+                const password = $('#password').val();
+                const server = $('#server').val();
+                
+                // 简单验证
+                if (!username) {
+                    showError('昵称不能为空');
+                    return;
+                }
+                
+                if (!password) {
+                    showError('密码不能为空');
+                    return;
+                }
+                
+                if (!server) {
+                    showError('请选择服务器');
+                    return;
+                }
+                
+                // 禁用登录按钮
+                $('#login-btn').prop('disabled', true).text('登录中...');
+                
+                // 发送登录请求
+                $.ajax({
+                    url: '/login',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            // 登录成功，跳转到聊天页面
+                            window.location.href = response.url;
+                        } else {
+                            showError(response.message);
+                        }
+                    },
+                    error: function() {
+                        showError('登录失败，请稍后重试');
+                    },
+                    complete: function() {
+                        // 恢复登录按钮
+                        $('#login-btn').prop('disabled', false).text('登录');
+                    }
+                });
+            });
+            
+            // 显示错误信息
+            function showError(message) {
+                const errorElement = $('#error-message');
+                errorElement.text(message).show();
+                // 滚动到错误信息
+                errorElement[0].scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // 监听输入，自动隐藏错误信息
+            $('#username, #password, #server').on('input', function() {
+                $('#error-message').hide();
+            });
+        });
+    </script>
+</body>
+</html>
